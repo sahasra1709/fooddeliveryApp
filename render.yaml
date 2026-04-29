@@ -1,23 +1,28 @@
 services:
   - type: web
     name: fooddelivery-app
-    runtime: java
+    runtime: docker
     plan: free
-    buildCommand: mvn clean package -DskipTests
-    startCommand: java -cp "WebApp/target/classes:WebApp/target/dependency/*" -Dserver.port=$PORT org.apache.catalina.startup.Bootstrap start
+    region: ohio
     envVars:
-      - key: JAVA_HOME
-        value: /usr/lib/jvm/java-17-openjdk-amd64
-      - key: FOODDB_URL
+      - key: MYSQL_HOST
         fromDatabase:
           name: fooddb
-          property: connectionString
+          property: host
+      - key: MYSQL_PORT
+        fromDatabase:
+          name: fooddb
+          property: port
       - key: FOODDB_USER
-        sync: false
+        fromDatabase:
+          name: fooddb
+          property: user
       - key: FOODDB_PASSWORD
-        sync: false
-      - key: PORT
-        value: 8080
+        fromDatabase:
+          name: fooddb
+          property: password
+      - key: FOODDB_URL
+        value: jdbc:mysql://$MYSQL_HOST:$MYSQL_PORT/fooddb?useSSL=false&serverTimezone=UTC&characterEncoding=UTF-8
 
 databases:
   - name: fooddb
