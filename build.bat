@@ -94,7 +94,7 @@ echo.
 echo Next Steps:
 echo 1. Copy WAR to Tomcat: copy "%WAR_FILE%" "C:\path\to\tomcat\webapps\"
 echo 2. Start Tomcat: C:\path\to\tomcat\bin\startup.bat
-echo 3. Access: http://localhost:8080/fooddelivery
+echo 3. Access: http://localhost:8081/fooddelivery
 echo 4. Login: admin / admin123
 echo.
 goto :eof
@@ -108,7 +108,7 @@ REM Check common Tomcat locations
 if exist "C:\tomcat\bin\startup.bat" (
     set TOMCAT_PATH=C:\tomcat
     goto :do_deploy
-) else if exist "C:\Program Files\tomcat\bin\startup.bat" (
+) else if exist "C:\Progra~1\tomcat\bin\startup.bat" (
     set TOMCAT_PATH=C:\Program Files\tomcat
     goto :do_deploy
 ) else if exist "C:\Program Files (x86)\tomcat\bin\startup.bat" (
@@ -168,7 +168,7 @@ echo ========================================
 echo [SUCCESS] Deployment completed!
 echo ========================================
 echo.
-echo Access: http://localhost:8080/fooddelivery
+echo Access: http://localhost:8081/fooddelivery
 echo Login: admin / admin123
 echo.
 endlocal
@@ -195,6 +195,6 @@ echo.
 echo Examples:
 echo   build.bat build
 echo   build.bat deploy
-echo   build.bat deploy-path "C:\apache-tomcat-11.0.21"
+echo   build.bat deploy-path ""C:\tomcat\apache-tomcat-10.1.54""
 echo.
 exit /b 0
