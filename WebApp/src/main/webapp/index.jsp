@@ -65,38 +65,33 @@
             <form method="post" action="addOrder" id="orderForm">
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="orderId">📌 Order ID:</label>
-                        <input type="text" id="orderId" name="orderId" placeholder="e.g., ORD001" required>
+                        <label for="customerName">👤 Customer Name:</label>
+                        <input type="text" id="customerName" name="customerName" placeholder="e.g., John Doe" required>
                     </div>
                     
                     <div class="form-group">
-                        <label for="customerName">👤 Customer Name:</label>
-                        <input type="text" id="customerName" name="customerName" placeholder="e.g., John Doe" required>
+                        <label for="restaurant">🏪 Restaurant:</label>
+                        <input type="text" id="restaurant" name="restaurant" placeholder="e.g., Dominoes" required>
                     </div>
                 </div>
 
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="restaurant">🏪 Restaurant:</label>
-                        <input type="text" id="restaurant" name="restaurant" placeholder="e.g., Dominoes" required>
-                    </div>
-                    
-                    <div class="form-group">
                         <label for="amount">💰 Order Amount (₹):</label>
                         <input type="number" id="amount" name="amount" placeholder="e.g., 450.50" step="0.01" min="0" required>
                     </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="status">🚚 Current Status:</label>
-                    <select id="status" name="status" required>
-                        <option value="">-- Select Status --</option>
-                        <option value="Pending">Pending</option>
-                        <option value="Preparing">Preparing</option>
-                        <option value="On the Way">On the Way</option>
-                        <option value="Delivered">Delivered</option>
-                        <option value="Cancelled">Cancelled</option>
-                    </select>
+                    
+                    <div class="form-group">
+                        <label for="status">🚚 Current Status:</label>
+                        <select id="status" name="status" required>
+                            <option value="">-- Select Status --</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Preparing">Preparing</option>
+                            <option value="On the Way">On the Way</option>
+                            <option value="Delivered">Delivered</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
                 </div>
 
                 <div>

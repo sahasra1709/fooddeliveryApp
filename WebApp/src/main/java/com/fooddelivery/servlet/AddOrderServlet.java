@@ -9,6 +9,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.sql.SQLException;
+import java.util.UUID;
 
 /**
  * AddOrderServlet - Handles adding new orders
@@ -26,15 +28,13 @@ public class AddOrderServlet extends HttpServlet {
 
         try {
             // Get parameters from the form
-            String orderId = request.getParameter("orderId");
             String customerName = request.getParameter("customerName");
             String restaurant = request.getParameter("restaurant");
             String amountStr = request.getParameter("amount");
             String status = request.getParameter("status");
 
             // Validation
-            if (orderId == null || orderId.trim().isEmpty() ||
-                customerName == null || customerName.trim().isEmpty() ||
+            if (customerName == null || customerName.trim().isEmpty() ||
                 restaurant == null || restaurant.trim().isEmpty() ||
                 amountStr == null || amountStr.trim().isEmpty() ||
                 status == null || status.trim().isEmpty()) {
@@ -42,6 +42,9 @@ public class AddOrderServlet extends HttpServlet {
                 response.sendRedirect("index.jsp?error=All fields are required");
                 return;
             }
+
+            // Auto-generate unique Order ID (prevents duplicates)
+            String orderId = "ORD-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
 
             // Parse amount
             double amount;
@@ -68,6 +71,15 @@ public class AddOrderServlet extends HttpServlet {
                 response.sendRedirect("index.jsp?error=Failed to add order");
             }
 
+        } catch (SQLException e) {
+            e.printStackTrace();
+            if (e.getMessage().contains("Duplicate entry")) {
+                response.sendRedirect("index.jsp?error=Order ID already exists. Please try again.");
+            } else if (e.getMessage().contains("Connection")) {
+                response.sendRedirect("index.jsp?error=Database connection failed. Check database server.");
+            } else {
+                response.sendRedirect("index.jsp?error=Database error: " + e.getMessage());
+            }
         } catch (Exception e) {
             e.printStackTrace();
             response.sendRedirect("index.jsp?error=An error occurred: " + e.getMessage());
